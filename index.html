@@ -38,7 +38,8 @@
     <section id="dashboardPage" class="page active-page">
       <div class="welcome">
         <div>
-          <span>به فروشگاه نلی خوش آمدید</span>
+          <span>به نلی خوش آمدید</span>
+          <h2>مدیریت ساده‌تر، فروش منظم‌تر</h2>
           <p>وضعیت محصولات و موجودی فروشگاه را از این قسمت دنبال کنید.</p>
         </div>
         <div class="welcome-mark">
@@ -76,6 +77,32 @@
         </div>
       </div>
 
+      <div class="quick-actions">
+        <h3>دسترسی سریع</h3>
+        <div class="action-grid">
+          <button class="action-card" onclick="showPage('add')">
+            <span>＋</span>
+            <strong>افزودن محصول</strong>
+            <small>ثبت کالای جدید در انبار</small>
+          </button>
+          <button class="action-card" onclick="showPage('sell')">
+            <span>↗</span>
+            <strong>ثبت فروش</strong>
+            <small>کسر تعداد از موجودی</small>
+          </button>
+          <button class="action-card" onclick="showPage('buy')">
+            <span>↙</span>
+            <strong>ثبت خرید</strong>
+            <small>افزایش موجودی کالا</small>
+          </button>
+          <button class="action-card" onclick="showPage('report')">
+            <span>▤</span>
+            <strong>گزارش انبار</strong>
+            <small>مشاهده ارزش موجودی</small>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <section id="productsPage" class="page">
       <div class="panel">
