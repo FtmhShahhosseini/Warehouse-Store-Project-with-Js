@@ -1,0 +1,29 @@
+
+{
+  "name": "nely-inventory",
+  "version": "1.0.0",
+  "description": "Nely Cosmetic Inventory",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.nely.inventory",
+    "productName": "Nely Cosmetic",
+    "win": {
+      "icon": "nely-icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "nely-icon.ico",
+      "uninstallerIcon": "nely-icon.ico"
+    }
+  }
+}

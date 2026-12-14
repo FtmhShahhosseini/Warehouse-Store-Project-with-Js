@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت انبار نلی</title>
+  <link rel="stylesheet" href="style-redesign.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>NELY</h2>
+      <p>مدیریت انبار فروشگاه</p>
+    </div>
+
+    <nav>
+      <a class="active" data-page="dashboard" onclick="showPage('dashboard', this)">داشبورد</a>
+      <a data-page="products" onclick="showPage('products', this)">محصولات</a>
+      <a data-page="add" onclick="showPage('add', this)">افزودن محصول</a>
+      <a data-page="sell" onclick="showPage('sell', this)">ثبت فروش</a>
+      <a data-page="buy" onclick="showPage('buy', this)">ثبت خرید</a>
+      <a data-page="report" onclick="showPage('report', this)">گزارش انبار</a>
+    </nav>
+
+    <div class="sidebar-footer">Nely Cosmetic</div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <span class="eyebrow">پنل مدیریت فروشگاه</span>
+        <h1 id="pageTitle">داشبورد</h1>
+        <p id="pageDescription">نمای کلی وضعیت انبار و محصولات فروشگاه</p>
+      </div>
+      <span class="user">مدیریت فروشگاه</span>
+    </header>
+
+    <section id="dashboardPage" class="page active-page">
+      <div class="welcome">
+        <div>
+          <span>به نلی خوش آمدید</span>
+          <h2>مدیریت ساده‌تر، فروش منظم‌تر</h2>
+          <p>وضعیت محصولات و موجودی فروشگاه را از این قسمت دنبال کنید.</p>
+        </div>
+        <div class="welcome-mark">
+          <img src="nely-logo.png">
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>وضعیت انبار</h3>
+          <p>خلاصه‌ای از موجودی فعلی محصولات</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">▦</span>
+          <p>تعداد محصولات</p>
+          <h2 id="totalProducts">0</h2>
+        </div>
+        <div class="card">
+          <span class="card-icon">✓</span>
+          <p>محصولات موجود</p>
+          <h2 id="availableProducts">0</h2>
+        </div>
+        <div class="card">
+          <span class="card-icon">!</span>
+          <p>موجودی کم</p>
+          <h2 id="lowProducts">0</h2>
+        </div>
+        <div class="card">
+          <span class="card-icon">−</span>
+          <p>محصولات ناموجود</p>
+          <h2 id="emptyProducts">0</h2>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h3>دسترسی سریع</h3>
+        <div class="action-grid">
+          <button class="action-card" onclick="showPage('add')">
+            <span>＋</span>
+            <strong>افزودن محصول</strong>
+            <small>ثبت کالای جدید در انبار</small>
+          </button>
+          <button class="action-card" onclick="showPage('sell')">
+            <span>↗</span>
+            <strong>ثبت فروش</strong>
+            <small>کسر تعداد از موجودی</small>
+          </button>
+          <button class="action-card" onclick="showPage('buy')">
+            <span>↙</span>
+            <strong>ثبت خرید</strong>
+            <small>افزایش موجودی کالا</small>
+          </button>
+          <button class="action-card" onclick="showPage('report')">
+            <span>▤</span>
+            <strong>گزارش انبار</strong>
+            <small>مشاهده ارزش موجودی</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="productsPage" class="page">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>لیست محصولات</h3>
+            <p>تمام محصولات ثبت‌شده در فروشگاه</p>
+          </div>
+          <button onclick="showPage('add')">＋ افزودن محصول</button>
+        </div>
+        <input id="searchInput" class="search-input" type="text"
+          placeholder="جست‌وجوی نام یا دسته‌بندی محصول..." oninput="searchProducts()">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="productList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="addPage" class="page">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>افزودن محصول جدید</h3>
+            <p>اطلاعات محصول را در فرم زیر وارد کنید.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>نام محصول
+            <input id="name" placeholder="مثلاً سرم آبرسان">
+          </label>
+          <label>دسته‌بندی
+            <select id="category">
+              <option value="مراقبت پوست">مراقبت پوست</option>
+              <option value="آرایشی">آرایشی</option>
+              <option value="مراقبت مو">مراقبت مو</option>
+            </select>
+          </label>
+          <label>قیمت فروش (تومان)
+            <input id="price" type="number" min="1" placeholder="قیمت محصول">
+          </label>
+          <label>تعداد موجودی
+            <input id="quantity" type="number" min="0" placeholder="تعداد">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="submitButton" onclick="addProduct()">ثبت محصول</button>
+          <button id="cancelButton" class="secondary-button" onclick="cancelEdit()" style="display:none;">لغو ویرایش</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sellPage" class="page">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>ثبت فروش محصول</h3>
+            <p>با ثبت فروش، تعداد محصول از موجودی انبار کم می‌شود.</p>
+          </div>
+          <span class="panel-symbol">↗</span>
+        </div>
+        <div class="form-grid single-row">
+          <label>انتخاب محصول
+            <select id="sellProduct">
+              <option value="">انتخاب محصول</option>
+            </select>
+          </label>
+          <label>تعداد فروش
+            <input id="sellAmount" type="number" min="1" placeholder="تعداد موردنظر">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button onclick="sellProduct()">ثبت فروش</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="buyPage" class="page">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>ثبت خرید محصول</h3>
+            <p>با ثبت خرید، تعداد محصول به موجودی انبار اضافه می‌شود.</p>
+          </div>
+          <span class="panel-symbol">↙</span>
+        </div>
+        <div class="form-grid single-row">
+          <label>انتخاب محصول
+            <select id="buyProduct">
+              <option value="">انتخاب محصول</option>
+            </select>
+          </label>
+          <label>تعداد خرید
+            <input id="buyAmount" type="number" min="1" placeholder="تعداد خریداری‌شده">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button onclick="buyProduct()">ثبت خرید</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reportPage" class="page">
+      <div class="panel">
+        <div class="report-summary">
+          <div>
+            <p>ارزش کل موجودی انبار</p>
+            <h2 id="totalValue">۰ تومان</h2>
+          </div>
+          <span class="report-icon">▤</span>
+        </div>
+        <div class="panel-heading report-heading">
+          <div>
+            <h3>جزئیات ارزش موجودی</h3>
+            <p>ارزش هر ردیف بر اساس قیمت فروش و تعداد موجودی محاسبه می‌شود.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام محصول</th>
+                <th>قیمت واحد</th>
+                <th>تعداد موجودی</th>
+                <th>ارزش کل</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryReport"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showPage(page, clickedLink) {
+      const pages = document.querySelectorAll(".page");
+      pages.forEach(function(item) {
+        item.classList.remove("active-page");
+      });
+
+      const selectedPage = document.getElementById(page + "Page");
+      if (selectedPage) selectedPage.classList.add("active-page");
+
+      const links = document.querySelectorAll("nav a");
+      links.forEach(function(link) {
+        link.classList.remove("active");
+      });
+
+      const activeLink = clickedLink || document.querySelector('nav a[data-page="' + page + '"]');
+      if (activeLink) activeLink.classList.add("active");
+
+      const titles = {
+        dashboard: ["داشبورد", "نمای کلی وضعیت انبار و محصولات فروشگاه"],
+        products: ["محصولات", "مدیریت و جست‌وجوی محصولات فروشگاه"],
+        add: ["افزودن محصول", "ثبت یا ویرایش اطلاعات محصولات"],
+        sell: ["ثبت فروش", "ثبت فروش و به‌روزرسانی موجودی انبار"],
+        buy: ["ثبت خرید", "ثبت خرید و افزایش موجودی انبار"],
+        report: ["گزارش انبار", "بررسی ارزش مالی موجودی محصولات"]
+      };
+
+      document.getElementById("pageTitle").innerText = titles[page][0];
+      document.getElementById("pageDescription").innerText = titles[page][1];
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
